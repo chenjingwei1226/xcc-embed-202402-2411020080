@@ -1,0 +1,14 @@
+16:56:59 **** Build of configuration Debug for project 0602_MatrixKey ****
+make -j18 all 
+arm-none-eabi-size  0602_MatrixKey.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6248	     12	   1572	   7832	   1e98	0602_MatrixKey.elf
+Finished building: default.size.stdout
+ 
+16:58:55 **** Incremental Build of configuration Debug for project 0602_MatrixKey ****
+make -j18 all 
+arm-none-eabi-size  0602_MatrixKey.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6248	     12	   1572	   7832	   1e98	0602_MatrixKey.elf
+Finished building: default.size.stdout
+ 

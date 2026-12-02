@@ -1,0 +1,76 @@
+#include "main.h"
+
+/* USER CODE BEGIN PV */
+uint16_t KeyVal = 0;
+uint8_t PreLine[3] = {2,0,1};
+/* USER CODE END PV */
+
+/* USER CODE BEGIN 0 */
+
+/* USER CODE END 0 */
+
+/**
+  * @brief  The application entry point.
+  * @retval int
+  */
+int main(void)
+{
+  /* USER CODE BEGIN 1 */
+
+  /* USER CODE END 1 */
+
+  /* MCU Configuration--------------------------------------------------------*/
+
+  /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  HAL_Init();
+
+  /* USER CODE BEGIN Init */
+
+  /* USER CODE END Init */
+
+  /* Configure the system clock */
+  SystemClock_Config();
+
+  /* USER CODE BEGIN SysInit */
+
+  /* USER CODE END SysInit */
+
+  /* Initialize all configured peripherals */
+  MX_GPIO_Init();
+  /* USER CODE BEGIN 2 */
+
+  /* USER CODE END 2 */
+
+  /* Infinite loop */
+  /* USER CODE BEGIN WHILE */
+  while (1)
+  {
+    for(uint16_t i = 0; i < 3; i++)
+    {
+      //拉低当前行，其余行高
+      GPIOE->ODR = ~(1U << (i + 4));
+
+      if( (GPIOE->IDR & 0x0FU) != 0x0FU )
+      {
+        HAL_Delay(16);
+        if( (GPIOE->IDR & 0x0FU) != 0x0FU )
+        {
+          switch(GPIOE->IDR & 0x0FU)
+          {
+            case 0x0EU: KeyVal = 4 * PreLine[i] + 1; break;
+            case 0x0DU: KeyVal = 4 * PreLine[i] + 2; break;
+            case 0x0BU: KeyVal = 4 * PreLine[i] + 3; break;
+            case 0x07U: KeyVal = 4 * PreLine[i] + 4; break;
+            default: break;
+          }
+        }
+      }
+    }
+    // BCD码输出到PF，低电平点亮LED
+    GPIOF->ODR = ~( ((KeyVal / 10) << 4 ) + (KeyVal % 10) );
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
+  /* USER CODE END 3 */
+}
